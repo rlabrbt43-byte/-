@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f1a" />
+  <title>شحن ستور - متجر شحن الألعاب والخدمات الرقمية</title>
+  <style>
+    :root{
+      --bg:#070b14;
+      --bg2:#0b1020;
+      --card:#11172a;
+      --card2:#151d35;
+      --line:rgba(255,255,255,.08);
+      --text:#f5f7ff;
+      --muted:#a9b2d1;
+      --blue:#2d6bff;
+      --purple:#8b5cf6;
+      --cyan:#00d4ff;
+      --green:#17c964;
+      --red:#ff5c7a;
+      --gold:#ffcc66;
+      --shadow:0 20px 60px rgba(0,0,0,.45);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(139,92,246,.18), transparent 30%),
+        radial-gradient(circle at top left, rgba(45,107,255,.15), transparent 28%),
+        linear-gradient(180deg, #05070d 0%, #09111f 100%);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1200px, calc(100% - 24px)); margin:auto}
+    .glass{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      backdrop-filter: blur(18px);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+    }
+    .topbar{
+      position:sticky; top:0; z-index:1000;
+      border-bottom:1px solid var(--line);
+      background:rgba(6,10,18,.72);
+      backdrop-filter: blur(16px);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:16px;
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:46px; height:46px; border-radius:14px;
+      background:linear-gradient(135deg, var(--blue), var(--purple));
+      display:grid; place-items:center;
+      font-weight:700; box-shadow:0 0 25px rgba(139,92,246,.35);
+    }
+    .brand h1{margin:0; font-size:1.05rem}
+    .brand p{margin:2px 0 0; color:var(--muted); font-size:.82rem}
+    .navlinks{display:flex; gap:10px; flex-wrap:wrap}
+    .navlinks a{
+      padding:10px 14px; border-radius:999px; color:var(--muted);
+      transition:.25s ease;
+    }
+    .navlinks a:hover,.navlinks a.active{background:rgba(255,255,255,.06); color:#fff}
+    .actions{display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      border:none; cursor:pointer; color:#fff;
+      padding:11px 16px; border-radius:14px; font-weight:700;
+      background:linear-gradient(135deg, var(--blue), var(--purple));
+      box-shadow:0 10px 30px rgba(45,107,255,.24);
+      transition:.25s ease;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn.secondary{background:rgba(255,255,255,.07); box-shadow:none}
+    .hero{padding:40px 0 18px}
+    .hero-grid{
+      display:grid; grid-template-columns:1.2fr .8fr; gap:18px; align-items:stretch;
+    }
+    .hero-card{
+      border-radius:var(--radius); padding:28px; min-height:320px;
+      position:relative; overflow:hidden;
+    }
+    .hero-card:before{
+      content:""; position:absolute; inset:auto -60px -80px auto;
+      width:220px; height:220px; border-radius:50%;
+      background:radial-gradient(circle, rgba(0,212,255,.28), transparent 65%);
+      filter:blur(2px);
+    }
+    .hero h2{margin:0 0 12px; font-size:2.1rem; line-height:1.3}
+    .hero p{margin:0 0 18px; color:var(--muted); line-height:1.9}
+    .hero-tags{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+    .tag{
+      padding:9px 12px; border-radius:999px; background:rgba(255,255,255,.06);
+      color:#dbe3ff; font-size:.9rem; border:1px solid var(--line);
+    }
+    .side-card{
+      border-radius:var(--radius); padding:22px;
+      display:flex; flex-direction:column; justify-content:space-between;
+      gap:14px;
+    }
+    .stats{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+    .stat{
+      padding:16px; border-radius:18px; background:rgba(255,255,255,.05);
+      border:1px solid var(--line);
+    }
+    .stat b{display:block; font-size:1.25rem; margin-bottom:4px}
+    .section{padding:20px 0 10px}
+    .section h3{margin:0 0 14px; font-size:1.4rem}
+    .grid{
+      display:grid; grid-template-columns:repeat(5,1fr); gap:14px;
+    }
+    .game{
+      border-radius:20px; overflow:hidden; background:var(--card);
+      border:1px solid var(--line); transition:.25s ease; cursor:pointer;
+      min-height:220px; display:flex; flex-direction:column;
+    }
+    .game:hover{transform:translateY(-4px); border-color:rgba(255,255,255,.14)}
+    .game .img{
+      height:120px; background:linear-gradient(135deg, rgba(45,107,255,.35), rgba(139,92,246,.35));
+      display:grid; place-items:center; font-size:2.2rem;
+    }
+    .game .content{padding:14px}
+    .game h4{margin:0 0 8px}
+    .game p{margin:0; color:var(--muted); font-size:.9rem; line-height:1.7}
+    .page{display:none}
+    .page.active{display:block}
+    .pagebox{
+      border-radius:var(--radius); padding:22px; background:rgba(17,23,42,.85);
+      border:1px solid var(--line);
+    }
+    .packs{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+    .pack{
+      border-radius:18px; padding:18px; background:rgba(255,255,255,.05); border:1px solid var(--line);
+    }
+    .pack b{font-size:1.1rem}
+    .price{color:var(--gold); font-size:1.2rem; margin:10px 0}
+    .form-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+    .field{display:flex; flex-direction:column; gap:8px}
+    .field label{color:#dce3ff; font-size:.92rem}
+    input, select, textarea{
+      width:100%; border-radius:14px; padding:13px 14px; border:1px solid var(--line);
+      background:#0a1020; color:#fff; outline:none;
+    }
+    textarea{min-height:120px; resize:vertical}
+    .full{grid-column:1/-1}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px; background:rgba(23,201,100,.12); color:#93ffbe;
+      border:1px solid rgba(23,201,100,.25); font-size:.88rem;
+    }
+    .alert{
+      margin-top:12px; padding:12px 14px; border-radius:14px;
+      background:rgba(255,92,122,.12); border:1px solid rgba(255,92,122,.2); color:#ffd2db;
+      display:none;
+    }
+    .success{
+      background:rgba(23,201,100,.12); border-color:rgba(23,201,100,.22); color:#bffad6;
+    }
+    .footer{
+      padding:28px 0 40px; color:var(--muted);
+    }
+    .footer .box{
+      border-radius:20px; padding:20px; background:rgba(255,255,255,.04); border:1px solid var(--line);
+      display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center;
+    }
+    .mini-links{display:flex; gap:12px; flex-wrap:wrap}
+    .mini-links a{color:#dce3ff}
+    @media (max-width: 1100px){
+      .grid{grid-template-columns:repeat(3,1fr)}
+      .packs{grid-template-columns:1fr}
+      .hero-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 700px){
+      .nav{flex-direction:column; align-items:stretch}
+      .navlinks{justify-content:center}
+      .actions{justify-content:center}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .form-grid{grid-template-columns:1fr}
+      .hero h2{font-size:1.6rem}
+    }
+    @media (max-width: 480px){
+      .grid{grid-template-columns:1fr}
+      .container{width:min(100% - 14px, 1200px)}
+      .hero-card,.side-card,.pagebox{padding:16px}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">ش</div>
+        <div>
+          <h1>شحن ستور</h1>
+          <p>متجر شحن الألعاب والخدمات الرقمية</p>
+        </div>
+      </div>
+
+      <nav class="navlinks">
+        <a href="#home" class="active" onclick="showSection('home')">الرئيسية</a>
+        <a href="#games" onclick="showSection('games')">الألعاب</a>
+        <a href="#offers" onclick="showSection('offers')">العروض</a>
+        <a href="#contact" onclick="showSection('contact')">تواصل معنا</a>
+        <a href="#about" onclick="showSection('about')">من نحن</a>
+        <a href="#terms" onclick="showSection('terms')">الشروط</a>
+      </nav>
+
+      <div class="actions">
+        <button class="btn secondary" onclick="alert('يمكن ربطه لاحقًا بنظام تسجيل دخول حقيقي')">تسجيل الدخول</button>
+        <button class="btn" onclick="scrollToSection('order')">اطلب الآن</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="home" class="page active hero">
+      <div class="hero-grid">
+        <div class="hero-card glass">
+          <span class="badge">جاهز للنشر + تصميم RTL احترافي</span>
+          <h2>متجر احترافي لشحن الألعاب والخدمات الرقمية باسم <span style="color:#8b5cf6">شحن ستور</span></h2>
+          <p>
+            واجهة عصرية سوداء مع أزرق وبنفسجي، صفحات مستقلة لكل لعبة، طلبات سريعة وآمنة،
+            ودعم كامل للهاتف والكمبيوتر.
+          </p>
+          <div class="hero-tags">
+            <span class="tag">فري فاير</span>
+            <span class="tag">ببجي موبايل</span>
+            <span class="tag">eFootball / بيس</span>
+            <span class="tag">فيفا</span>
+            <span class="tag">ماين كرافت</span>
+          </div>
+        </div>
+
+        <div class="side-card glass">
+          <div>
+            <h3 style="margin-top:0">مميزات المتجر</h3>
+            <p style="color:var(--muted); line-height:1.8; margin:0">
+              نظام طلب، إشعارات، عروض، حماية، وسجل عمليات داخل لوحة الإدارة.
+            </p>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>5+</b><span>ألعاب رئيسية</span></div>
+            <div class="stat"><b>4</b><span>طرق دفع</span></div>
+            <div class="stat"><b>RTL</b><span>دعم عربي كامل</span></div>
+            <div class="stat"><b>24/7</b><span>دعم فني</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="games" class="section page active">
+      <h3>الألعاب والخدمات</h3>
+      <div class="grid">
+        <div class="game" onclick="openGame('ff')">
+          <div class="img">🔥</div>
+          <div class="content"><h4>فري فاير</h4><p>صفحة خاصة بالباقات والأسعار والشحن السريع.</p></div>
+        </div>
+        <div class="game" onclick="openGame('pubg')">
+          <div class="img">🎯</div>
+          <div class="content"><h4>ببجي موبايل</h4><p>شحن احترافي مع خطط متنوعة وعروض موسمية.</p></div>
+        </div>
+        <div class="game" onclick="openGame('efootball')">
+          <div class="img">⚽</div>
+          <div class="content"><h4>eFootball / بيس</h4><p>باقة مخصصة للشحن والرقمية داخل اللعبة.</p></div>
+        </div>
+        <div class="game" onclick="openGame('fifa')">
+          <div class="img">🏆</div>
+          <div class="content"><h4>فيفا</h4><p>خيارات شحن سريعة مع أسعار واضحة ومحدثة.</p></div>
+        </div>
+        <div class="game" onclick="openGame('minecraft')">
+          <div class="img">🧱</div>
+          <div class="content"><h4>ماين كرافت</h4><p>خدمات رقمية وحزم مناسبة لجميع اللاعبين.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="offers" class="section page active">
+      <div class="pagebox">
+        <h3>العروض والتخفيضات</h3>
+        <p style="color:var(--muted); line-height:1.9">
+          يمكنك هنا إضافة قسم العروض من لوحة الإدارة لاحقًا. مثال: خصم 10% على فري فاير، أو باقة إضافية ببجي.
+        </p>
+        <div class="packs">
+          <div class="pack">
+            <b>عرض فري فاير</b>
+            <div class="price">خصم 10%</div>
+            <p style="color:var(--muted)">على الباقات المختارة لفترة محدودة.</p>
+          </div>
+          <div class="pack">
+            <b>عرض ببجي</b>
+            <div class="price">باقة إضافية</div>
+            <p style="color:var(--muted)">زيادة قيمة الشحن عند الدفع المحدد.</p>
+          </div>
+          <div class="pack">
+            <b>عرض خاص</b>
+            <div class="price">هدية رقمية</div>
+            <p style="color:var(--muted)">عروض مناسبة للمناسبات والمواسم.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="section page active">
+      <div class="pagebox">
+        <h3>طلب شحن سريع وآمن</h3>
+        <div class="alert success" id="okMsg">تم استلام الطلب بنجاح وسيتم التحقق من الدفع قبل تنفيذ الشحن.</div>
+        <div class="alert" id="errMsg">حدث خطأ في التحقق، الرجاء مراجعة البيانات أو كود الدفع.</div>
+
+        <form onsubmit="submitOrder(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label>اسم اللعبة</label>
+              <select id="game">
+                <option>فري فاير</option>
+                <option>ببجي موبايل</option>
+                <option>eFootball / بيس</option>
+                <option>فيفا</option>
+                <option>ماين كرافت</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>ID اللاعب</label>
+              <input id="playerId" type="text" placeholder="أدخل ID اللاعب" required>
+            </div>
+            <div class="field">
+              <label>اختيار الباقة</label>
+              <select id="pack">
+                <option>باقة 1</option>
+                <option>باقة 2</option>
+                <option>باقة 3</option>
+                <option>باقة 4</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>طريقة الدفع</label>
+              <select id="payment">
+                <option>فليكسي</option>
+                <option>بون أوريدو</option>
+                <option>بون جازي</option>
+                <option>بطاقة هدية</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>رقم الهاتف</label>
+              <input id="phone" type="tel" placeholder="مثال: 05XXXXXXXX" required>
+            </div>
+            <div class="field full">
+              <label>رقم العملية / كود البون</label>
+              <input id="code" type="text" placeholder="أدخل رقم العملية أو كود التحقق" required>
+            </div>
+            <div class="field full">
+              <label>ملاحظات إضافية</label>
+              <textarea id="notes" placeholder="أي تفاصيل إضافية للطلب"></textarea>
+            </div>
+            <div class="full">
+              <button class="btn" type="submit">إرسال الطلب والتحقق</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="admin" class="section page active">
+      <div class="pagebox">
+        <h3>لوحة الإدارة</h3>
+        <p style="color:var(--muted); line-height:1.9">
+          هذه واجهة إدارية شكلية داخل HTML. في النسخة الحقيقية يتم ربطها بـ PHP أو Node.js وMySQL لتخزين الطلبات، الباقات، والحسابات.
+        </p>
+        <div class="packs">
+          <div class="pack"><b>إضافة لعبة</b><p style="color:var(--muted)">رفع صورة، اسم، وصف، وباقات.</p></div>
+          <div class="pack"><b>تعديل الأسعار</b><p style="color:var(--muted)">تحديث فوري للباقات والعروض.</p></div>
+          <div class="pack"><b>سجل العمليات</b><p style="color:var(--muted)">ناجحة / فاشلة / بانتظار التحقق.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section page active">
+      <div class="pagebox">
+        <h3>تواصل معنا</h3>
+        <div class="form-grid">
+          <div class="field"><label>الاسم</label><input type="text" placeholder="اسمك الكامل"></div>
+          <div class="field"><label>البريد الإلكتروني</label><input type="email" placeholder="example@mail.com"></div>
+          <div class="field full"><label>الرسالة</label><textarea placeholder="اكتب رسالتك هنا"></textarea></div>
+          <div class="field full"><button class="btn">إرسال الرسالة</button></div>
+        </div>
+        <p style="color:var(--muted); margin-top:12px">دعم فني عبر واتساب أو تيليجرام يمكن ربطه بسهولة لاحقًا.</p>
+      </div>
+    </section>
+
+    <section id="about" class="section page active">
+      <div class="pagebox">
+        <h3>من نحن</h3>
+        <p style="color:var(--muted); line-height:1.9">
+          شحن ستور هو متجر عربي حديث لشحن الألعاب والخدمات الرقمية، مصمم ليكون احترافيًا وسريعًا وقابلًا للتطوير نحو backend حقيقي وتطبيق Android مستقبلًا.
+        </p>
+      </div>
+    </section>
+
+    <section id="terms" class="section page active">
+      <div class="pagebox">
+        <h3>الشروط والأحكام</h3>
+        <p style="color:var(--muted); line-height:1.9">
+          يتم تنفيذ الطلبات بعد التحقق من الدفع. يجب إدخال البيانات بشكل صحيح. أي محاولة تلاعب أو إعادة استخدام للكود يتم رفضها وتسجيلها داخل لوحة الإدارة.
+        </p>
+      </div>
+    </section>
+
+    <section id="gamePage" class="section" style="display:none">
+      <div class="pagebox">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
+          <h3 id="gameTitle" style="margin:0">صفحة اللعبة</h3>
+          <button class="btn secondary" onclick="closeGame()">العودة</button>
+        </div>
+        <p id="gameDesc" style="color:var(--muted); line-height:1.9"></p>
+        <div class="packs" id="gamePacks"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="box">
+        <div>© 2026 شحن ستور. جميع الحقوق محفوظة.</div>
+        <div class="mini-links">
+          <a href="#" onclick="showSection('contact')">تواصل معنا</a>
+          <a href="#" onclick="showSection('about')">من نحن</a>
+          <a href="#" onclick="showSection('terms')">الشروط والأحكام</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const pages = ["home","games","offers","order","admin","contact","about","terms"];
+    function showSection(id){
+      document.getElementById("gamePage").style.display = "none";
+      pages.forEach(p => {
+        const el = document.getElementById(p);
+        if(el) el.classList.add("active");
+      });
+      document.querySelectorAll(".navlinks a").forEach(a => a.classList.remove("active"));
+      document.querySelectorAll(".navlinks a").forEach(a => {
+        if(a.getAttribute("href") === "#" + id) a.classList.add("active");
+      });
+      document.getElementById(id)?.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+    function scrollToSection(id){
+      document.getElementById(id).scrollIntoView({behavior:"smooth", block:"start"});
+    }
+    const games = {
+      ff: {
+        title: "فري فاير",
+        desc: "صفحة خاصة لفري فاير تحتوي على الباقات والأسعار والشحن السريع.",
+        packs: ["100 جوهرة - 1,500 دج", "310 جوهرة - 4,500 دج", "520 جوهرة - 7,000 دج"]
+      },
+      pubg: {
+        title: "ببجي موبايل",
+        desc: "صفحة خاصة لببجي موبايل مع باقات UC متعددة ومناسبة للاعبين.",
+        packs: ["60 UC - 1,200 دج", "300 UC - 5,000 دج", "660 UC - 10,000 دج"]
+      },
+      efootball: {
+        title: "eFootball / بيس",
+        desc: "خدمات رقمية وباقات مخصصة للعبة eFootball.",
+        packs: ["500 عملة - 1,800 دج", "1200 عملة - 4,200 دج", "2500 عملة - 8,500 دج"]
+      },
+      fifa: {
+        title: "فيفا",
+        desc: "باقات شحن فيفا مع أسعار واضحة وسريعة التنفيذ.",
+        packs: ["1000 كوين - 2,000 دج", "2500 كوين - 4,800 دج", "5000 كوين - 9,000 دج"]
+      },
+      minecraft: {
+        title: "ماين كرافت",
+        desc: "صفحة ماين كرافت بخدمات رقمية وباقات متنوعة.",
+        packs: ["Basic - 1,000 دج", "Pro - 2,800 دج", "Elite - 5,500 دج"]
+      }
+    };
+    function openGame(key){
+      const g = games[key];
+      document.getElementById("gamePage").style.display = "block";
+      document.getElementById("gameTitle").textContent = g.title;
+      document.getElementById("gameDesc").textContent = g.desc;
+      const box = document.getElementById("gamePacks");
+      box.innerHTML = g.packs.map(p => `
+        <div class="pack">
+          <b>${p.split(" - ")[0]}</b>
+          <div class="price">${p.split(" - ")[1]}</div>
+          <p style="color:var(--muted)">اطلب هذه الباقة الآن من صفحة الطلب.</p>
+        </div>
+      `).join("");
+      document.getElementById("gamePage").scrollIntoView({behavior:"smooth"});
+    }
+    function closeGame(){
+      document.getElementById("gamePage").style.display = "none";
+    }
+    function submitOrder(e){
+      e.preventDefault();
+      const code = document.getElementById("code").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const ok = code.length >= 6 && phone.length >= 9;
+      document.getElementById("okMsg").style.display = ok ? "block" : "none";
+      document.getElementById("errMsg").style.display = ok ? "none" : "block";
+      if(ok){
+        alert("تم إرسال الطلب بنجاح. سيتم التحقق من الدفع ثم تنفيذ الشحن.");
+      }else{
+        alert("البيانات غير مكتملة أو غير صحيحة.");
+      }
+    }
+  </script>
+</body>
+  </html>
